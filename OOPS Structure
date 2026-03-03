@@ -1,0 +1,487 @@
+#Create a CLASS name PERSON, use INIT () to assign values for name and age:
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p1 = Person("Alice", 35)
+p2 = Person("Joy", 32)
+
+print(p1.name, p1.age)
+
+#Output
+Alice 35
+
+-------------------------------------------------------------------------------
+#Create a CLASS name PERSON, use INIT () to assign values for name and age:
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p1 = Person("Alice", 35)
+p2 = Person("Joy", 32)
+
+print("Name: " + p1.name + ", Age: ", p1.age)
+
+#Output
+Name: Alice, Age:  35
+--------------------------------------------------------------------------------
+
+
+# demonstrates how to define a Class and create Instances (Objects) from it.
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def func(self):
+        print("Hello I am " + self.name + ". I am " + str(self.age) + " years old.")
+
+p1 = Person("Alice", 32)
+p2 = Person("Joy", 34)
+
+p1.func()
+
+#Output
+Hello I am Alice. I am 32 years old.
+
+--------------------------------------------------------------------------------
+
+
+
+
+#POLYMORPHISM
+
+class Doctor:
+
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Diagnose Patients")
+
+class Nurse:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Treat Patients")
+
+class Pharmacy:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Dispence Medicine")
+
+d1 = Doctor("Alice", "Ortho")
+n1 = Nurse("Joy", "ICU")
+p1 = Pharmacy("Sam", "Med")
+
+for x in (d1, n1, p1):
+    x.work()
+
+#Output
+Diagnose Patients
+Treat Patients
+Dispence Medicine
+
+--------------------------------------------------------------------------------
+
+
+#POLYMORPHISM
+
+class Doctor:
+
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Diagnose Patients")
+
+class Nurse:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Treat Patients")
+
+class Pharmacy:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+    def work(self):
+        print("Dispence Medicine")
+
+d1 = Doctor("Alice", "Ortho")
+n1 = Nurse("Joy", "ICU")
+p1 = Pharmacy("Sam", "Med")
+
+d1.work()
+n1.work()
+p1.work()
+
+#Output
+Diagnose Patients
+Treat Patients
+Dispence Medicine
+
+--------------------------------------------------------------------------------
+
+#Single Line Format
+class Staff:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+class Doctor(Staff):
+    def work(self):
+        print(f"{self.name} | {self.speciality} | Diagnose Patients")
+
+class Nurse(Staff):
+    def work(self):
+        print(f"{self.name} | {self.speciality} | Treat Patient")
+
+class Pharmacy(Staff):
+    def work(self):
+        print(f"{self.name} | {self.speciality} | Dispense Medicine")
+
+d1 = Doctor("Alice", "Ortho")
+n1 = Nurse("Joy", "ICU")
+p1 = Pharmacy("Sam", "Med")
+
+for staff in (d1, n1, p1):
+    staff.work()
+
+#Output
+Alice | Ortho | Diagnose Patients
+Joy | ICU | Treat Patient
+Sam | Med | Dispense Medicine
+
+--------------------------------------------------------------------------------
+
+
+#Box / Decorative Format (Different Style)
+
+class Staff:
+    def __init__(self, name, speciality):
+        self.name = name
+        self.speciality = speciality
+
+class Doctor(Staff):
+    def work(self):
+        print("----- Doctor Details -----")
+        print(f"Name       : {self.name}")
+        print(f"Speciality : {self.speciality}")
+        print("Work       : Diagnose Patients\n")
+
+class Nurse(Staff):
+    def work(self):
+        print("----- Nurse Details -----")
+        print(f"Name       : {self.name}")
+        print(f"Speciality : {self.speciality}")
+        print("Work       : Treat Patient\n")
+
+class Pharmacy(Staff):
+    def work(self):
+        print("----- Pharmacy Details -----")
+        print(f"Name       : {self.name}")
+        print(f"Speciality : {self.speciality}")
+        print("Work       : Dispense Medicine\n")
+
+#Output
+----- Doctor Details -----
+Name       : Alice
+Speciality : Ortho
+Work       : Diagnose Patients
+
+--------------------------------------------------------------------------------
+
+
+#Most Professional Way – No Repetition
+
+class Staff:
+    def __init__(self, name, speciality, duty):
+        self.name = name
+        self.speciality = speciality
+        self.duty = duty
+
+    def work(self):
+        print(f"{self.name} | {self.speciality} | {self.duty}")
+
+
+d1 = Staff("Alice", "Ortho", "Diagnose Patients")
+n1 = Staff("Joy", "ICU", "Treat Patient")
+p1 = Staff("Sam", "Med", "Dispense Medicine")
+
+for staff in (d1, n1, p1):
+    staff.work()
+
+#Output
+Alice | Ortho | Diagnose Patients
+Joy | ICU | Treat Patient
+Sam | Med | Dispense Medicine
+
+--------------------------------------------------------------------------------
+
+
+#Method Overriding (Runtime Polymorphism)
+
+class Staff:
+    def work(self):
+        print("Staff is working")
+
+class Doctor(Staff):
+    def work(self):
+        print("Doctor diagnoses patients")
+
+class Nurse(Staff):
+    def work(self):
+        print("Nurse treats patients")
+
+class Pharmacist(Staff):
+    def work(self):
+        print("Pharmacist dispenses medicine")
+
+
+staff_list = [Doctor(), Nurse(), Pharmacist()]
+
+for staff in staff_list:
+    staff.work()
+
+#Output
+Doctor diagnoses patients
+Nurse treats patients
+Pharmacist dispenses medicine
+
+--------------------------------------------------------------------------------
+
+
+#Polymorphism with Common Method (calculate_bill())
+
+class HospitalStaff:
+    def calculate_bill(self):
+        pass
+
+class Doctor(HospitalStaff):
+    def calculate_bill(self):
+        return 1000   # consultation fee
+
+class Nurse(HospitalStaff):
+    def calculate_bill(self):
+        return 500    # service fee
+
+class LabTechnician(HospitalStaff):
+    def calculate_bill(self):
+        return 800    # test charges
+
+
+staff_members = [Doctor(), Nurse(), LabTechnician()]
+
+for member in staff_members:
+    print("Bill Amount:", member.calculate_bill())
+
+#Output
+Bill Amount: 1000
+Bill Amount: 500
+Bill Amount: 800
+
+--------------------------------------------------------------------------------
+
+
+#Operator Polymorphism (Built-in)
+print(5 + 3)
+print("Health" + "Care")
+#Output
+8
+HealthCare
+
+#Realistic Example (With Names)
+class Staff:
+    def __init__(self, name):
+        self.name = name
+
+    def role(self):
+        pass
+
+
+class Doctor(Staff):
+    def role(self):
+        return f"Dr. {self.name} is diagnosing patients"
+
+
+class Nurse(Staff):
+    def role(self):
+        return f"{self.name} is caring for patients"
+
+
+class Pharmacist(Staff):
+    def role(self):
+        return f"{self.name} is dispensing medicines"
+
+
+employees = [
+    Doctor("Alice"),
+    Nurse("Joy"),
+    Pharmacist("Sam")
+]
+
+for emp in employees:
+    print(emp.role())
+
+#Output
+Dr. Alice is diagnosing patients
+Joy is caring for patients
+Sam is dispensing medicines
+
+--------------------------------------------------------------------------------
+
+
+
+# -------------------------------------------------------------------------
+# We are going to learn POLYMORPHISM:
+# "Same method name, different behavior depending on the object (class)."
+# -------------------------------------------------------------------------
+
+# # 1. Base Class: Staff ---------------------------------------------------
+
+class Staff:
+    # __init__ is the constructor. It runs when you create a new object from this class.
+    def __init__(self, name, role):
+        # 'self' refers to the current object (like 'this' in other languages).
+        # We store the data (attributes) inside the object.
+        self.name = name          # name of staff member
+        self.role = role          # general role: e.g., "Doctor", "Nurse", "Reviewer"
+
+    # This is a general method that every Staff member can have.
+    # We will override this method in child classes.
+    def perform_task(self):
+        # A very generic version; subclasses will customize this.
+        print(f"{self.role} {self.name} performs general hospital duties.")
+
+    # Another method to show common behavior that is NOT overridden.
+    # All subclasses will inherit this as-is.
+    def summary(self):
+        # This returns a short text about the staff member.
+        return f"Staff Summary -> Name: {self.name}, Role: {self.role}"
+
+
+# # 2. Subclass: Doctor ---------------------------------------------------
+# #    Inherits from Staff
+# -------------------------------------------------------------------------
+
+class Doctor(Staff):
+    # Constructor of Doctor
+    def __init__(self, name, speciality):
+        # We call the parent (Staff) constructor using super()
+        # This sets name and role in the Staff class.
+        super().__init__(name, role="Doctor")
+        # Doctor-specific attribute
+        self.speciality = speciality  # e.g., "Cardiology", "Orthopedics"
+
+    # POLYMORPHISM: We override the perform_task() method from Staff.
+    def perform_task(self):
+        # This behavior is specific to Doctor.
+        print("---- Doctor Task ----")
+        print(f"Dr. {self.name} (Speciality: {self.speciality})")
+        print("Reviews diagnosis, writes orders, and updates treatment plan.")
+        print("---------------------")
+
+
+# # 3. Subclass: Nurse ----------------------------------------------------
+# #    Inherits from Staff
+# -------------------------------------------------------------------------
+
+class Nurse(Staff):
+    def __init__(self, name, ward):
+        # Initialize common attributes using the parent constructor
+        super().__init__(name, role="Nurse")
+        # Nurse-specific attribute
+        self.ward = ward  # e.g., "ICU", "MICU", "SICU"
+
+    # POLYMORPHISM: Override perform_task() again
+    def perform_task(self):
+        print("---- Nurse Task ----")
+        print(f"Nurse {self.name} (Ward: {self.ward})")
+        print("Monitors vitals, administers medications, and documents nursing notes.")
+        print("--------------------")
+
+
+# # 4. Subclass: Reviewer (e.g., Nurse Reviewer / UR) ----------------------
+# #    Inherits from Staff
+# -------------------------------------------------------------------------
+
+class Reviewer(Staff):
+    def __init__(self, name, department):
+        # Call parent constructor to set name and role
+        super().__init__(name, role="Reviewer")
+        # Reviewer-specific attribute
+        self.department = department  # e.g., "Utilization Review", "Claims"
+
+    # POLYMORPHISM: Yet another custom version of perform_task()
+    def perform_task(self):
+        print("---- Reviewer Task ----")
+        print(f"Reviewer {self.name} (Dept: {self.department})")
+        print("Evaluates medical necessity, checks payer guidelines,")
+        print("and documents UR decisions for claims/authorizations.")
+        print("-----------------------")
+
+
+# # 5. Main Code: Create objects and demonstrate polymorphism ------------
+# -------------------------------------------------------------------------
+
+# Create one object of each type.
+# These are 3 different classes, but they all inherit from Staff.
+doctor_1 = Doctor(name="Arjun", speciality="Cardiology")
+nurse_1 = Nurse(name="Priya", ward="ICU")
+reviewer_1 = Reviewer(name="Harsha", department="Utilization Review")
+
+# Put all of them in a single list.
+# Even though they are different types (Doctor, Nurse, Reviewer),
+# we will treat them all as generic Staff members.
+hospital_team = [doctor_1, nurse_1, reviewer_1]
+
+# Now we Loop through each team member:
+for member in hospital_team:
+    # This Line is the HEART of polymorphism:
+    # member.perform_task() will call a DIFFERENT version of the method
+    # based on the actual class of 'member'.
+    #
+    # - If member is a Doctor -> Doctor.perform_task()
+    # - If member is a Nurse -> Nurse.perform_task()
+    # - If member is a Reviewer -> Reviewer.perform_task()
+    #
+    # But from OUR point of view, we just call "perform_task()" the same way.
+    print(member.summary())      # This calls the inherited method (same for all)
+    member.perform_task()       # This calls the overridden method (different for each)
+    print()  # Blank line for better readability
+
+#OUTPUT
+Staff Summary -> Name: Arjun, Role: Doctor
+---- Doctor Task ----
+Dr. Arjun (Speciality: Cardiology)
+Reviews diagnosis, writes orders, and updates treatment plan.
+---------------------
+
+Staff Summary -> Name: Priya, Role: Nurse
+---- Nurse Task ----
+Nurse Priya (Ward: ICU)
+Monitors vitals, administers medications, and documents nursing notes.
+--------------------
+
+Staff Summary -> Name: Harsha, Role: Reviewer
+---- Reviewer Task ----
+Reviewer Harsha (Dept: Utilization Review)
+Evaluates medical necessity, checks payer guidelines,
+and documents UR decisions for claims/authorizations.
+-----------------------
+
